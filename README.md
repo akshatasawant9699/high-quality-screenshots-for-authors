@@ -12,7 +12,8 @@ It's also a [Claude Code](https://claude.com/claude-code) skill: ask Claude "tak
 "check my screenshots for the publisher" and it follows `SKILL.md`. The commands work without Claude too.
 
 **Which model?** Sonnet picks the skill up on its own. Haiku follows it well but doesn't load it by
-itself, so with Haiku start your request with `/high-quality-screenshots-for-authors`, for example
+itself. Either add the rule in [Make Claude always use it](#make-claude-always-use-it-optional), or start
+your request with `/high-quality-screenshots-for-authors`, for example
 `/high-quality-screenshots-for-authors check my screenshots`.
 
 ## Install (macOS)
@@ -25,6 +26,23 @@ source ~/.zshrc
 
 The installer adds one line to `~/.zshrc`, creates `~/Documents/Packt-screenshots`, and tells you
 which of your screens can produce 2000 px shots. To update later: `git -C ~/.claude/skills/high-quality-screenshots-for-authors pull`.
+
+### Make Claude always use it (optional)
+
+Claude Code reads `~/.claude/CLAUDE.md` at the start of every session. This adds a two-line rule there,
+once, so every model (Haiku too) loads the skill whenever you mention book screenshots:
+
+```bash
+grep -q high-quality-screenshots-for-authors ~/.claude/CLAUDE.md 2>/dev/null || cat >> ~/.claude/CLAUDE.md <<'EOF'
+
+# Screenshots
+
+When I take, check, file or send screenshots or figures for my book (or any publisher), first load the
+`high-quality-screenshots-for-authors` skill with the Skill tool, then follow it.
+EOF
+```
+
+Then just say "screenshot for chapter 5, figure 2" and Claude gives you the command to run.
 
 ## Take a screenshot
 
