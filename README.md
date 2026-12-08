@@ -9,7 +9,11 @@ for. Working with a different publisher? Compare their rules with the list in
 [SKILL.md](SKILL.md) ("Packt's rules").
 
 It's also a [Claude Code](https://claude.com/claude-code) skill: ask Claude "take a screenshot for my book" or
-"check my screenshots for print" and it follows `SKILL.md`. The commands work without Claude too.
+"check my screenshots for the publisher" and it follows `SKILL.md`. The commands work without Claude too.
+
+**Which model?** Sonnet picks the skill up on its own. Haiku follows it well but doesn't load it by
+itself, so with Haiku start your request with `/high-quality-screenshots-for-authors`, for example
+`/high-quality-screenshots-for-authors check my screenshots`.
 
 ## Install (macOS)
 
@@ -35,6 +39,12 @@ pshot
    - smaller than 2000 px: `figure_01-snip.png` plus `figure_01-fullscreen.png`, the pair Packt asks for
 
 The first time, macOS asks to let your terminal record the screen. Allow it and run `pshot` again.
+
+**From Claude Code's prompt**, the `!` shell doesn't read `~/.zshrc`, so load the commands in the same line:
+
+```
+! source ~/.claude/skills/high-quality-screenshots-for-authors/scripts/pshot.zsh && pshot
+```
 
 **Packt file names.** Set your book code and chapter once per chapter:
 

@@ -19,11 +19,16 @@ _pshot_report() {
   if [[ -z $w || -z $h ]]; then echo "✗ $f: not an image sips can read"; return 1; fi
   local short=$(( w < h ? w : h )) ok=0
   echo "$f: ${w} x ${h} px, ${dpi} dpi, ${kb} KB"
-  [[ $ext == (png|tif|tiff) ]] || { echo "  ✗ format .$ext: Packt wants PNG or TIFF, never JPG"; ok=1; }
+  [[ $ext == (png|tif|tiff) ]] || { echo "  ✗ format .$ext: Packt wants PNG or TIFF, never JPG. Capture it again as PNG: converting keeps the JPG blur"; ok=1; }
   (( dpi >= 300 )) || { echo "  ✗ ${dpi} dpi: needs 300 (sips -s dpiWidth 300 -s dpiHeight 300 \"$f\")"; ok=1; }
   if (( short < 2000 )) && [[ $2 == snip || ${f:t:r} == *-snip ]]; then
     echo "  ✓ snip (${short} px is fine: Packt crops it from the -fullscreen file)"
   elif (( short < 2000 )); then echo "  ✗ too small: shortest edge ${short} px, Packt needs 2000"; ok=1
+  fi
+  # pcheck passes no $2: a -snip there must already have its -fullscreen partner beside it.
+  if [[ -z $2 && ${f:t:r} == *-snip ]]; then
+    local -a partner=( ${f%-snip.*}-fullscreen.(png|tif|tiff)(N) )
+    (( ${#partner} )) || { echo "  ✗ no partner: also needs ${${f:t:r}%-snip}-fullscreen.png"; ok=1; }
   fi
   (( ok == 0 )) && echo "  ✓ meets Packt's rules"
   return $ok
