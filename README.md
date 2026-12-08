@@ -10,7 +10,7 @@ It's also a [Claude Code](https://claude.com/claude-code) skill: ask Claude "tak
 ## Install (macOS)
 
 ```bash
-git clone https://github.com/OWNER/packt-screenshots ~/.claude/skills/packt-screenshots
+git clone https://github.com/akshatasawant9699/packt-screenshots ~/.claude/skills/packt-screenshots
 ~/.claude/skills/packt-screenshots/scripts/install.sh
 source ~/.zshrc
 ```
