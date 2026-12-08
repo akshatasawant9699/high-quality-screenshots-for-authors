@@ -1,4 +1,4 @@
-# Packt screenshot helpers for macOS (zsh). Sourced from ~/.zshrc by install.sh.
+# High-quality screenshot helpers for authors, macOS (zsh). Sourced from ~/.zshrc by install.sh.
 # Commands: pshot, pgrab, pcheck. See SKILL.md / README.md.
 
 # >>> pshot: screenshots for Packt (PNG, 300 dpi, shortest edge >= 2000 px) >>>

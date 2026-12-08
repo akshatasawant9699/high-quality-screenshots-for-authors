@@ -1,9 +1,9 @@
 ---
-name: packt-screenshots
-description: Take, file and check screenshots for a Packt book on macOS so they meet Packt's image guidelines (PNG or TIFF, 300 dpi, at least 2000 px on the shortest edge, a -snip plus -fullscreen pair for small regions). Use when the user wants to take book screenshots, capture a region or window for Packt, check images against Packt's rules, file a browser/DevTools screenshot, or export charts for print.
+name: high-quality-screenshots-for-authors
+description: Take, file and check print-quality screenshots on macOS for a book, course or article, following publisher image guidelines (Packt's by default) (PNG or TIFF, 300 dpi, at least 2000 px on the shortest edge, a -snip plus -fullscreen pair for small regions). Use when the user wants to take book or author screenshots, capture a region or window for a publisher such as Packt, check images against print or Packt rules, file a browser/DevTools screenshot, or export charts for print.
 ---
 
-# Packt screenshots
+# High-quality screenshots for authors
 
 Helpers in `scripts/pshot.zsh`, loaded from `~/.zshrc`:
 

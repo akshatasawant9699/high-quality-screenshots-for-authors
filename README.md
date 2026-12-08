@@ -1,22 +1,26 @@
-# Packt screenshots
+# High-quality screenshots for authors
 
-One command to take book screenshots on a Mac that follow Packt's image guidelines:
+One command to take print-quality screenshots on a Mac for a book, course or article:
 PNG, 300 dpi, at least 2000 px on the shortest edge, and a `-snip` plus `-fullscreen` pair when
 you capture a small area.
 
-It's also a [Claude Code](https://claude.com/claude-code) skill: ask Claude "take a Packt screenshot" or
-"check my screenshots for Packt" and it follows `SKILL.md`. The commands work without Claude too.
+The checks follow Packt's author image guidelines, which are close to what most publishers ask
+for. Working with a different publisher? Compare their rules with the list in
+[SKILL.md](SKILL.md) ("Packt's rules").
+
+It's also a [Claude Code](https://claude.com/claude-code) skill: ask Claude "take a screenshot for my book" or
+"check my screenshots for print" and it follows `SKILL.md`. The commands work without Claude too.
 
 ## Install (macOS)
 
 ```bash
-git clone https://github.com/akshatasawant9699/packt-screenshots ~/.claude/skills/packt-screenshots
-~/.claude/skills/packt-screenshots/scripts/install.sh
+git clone https://github.com/akshatasawant9699/high-quality-screenshots-for-authors ~/.claude/skills/high-quality-screenshots-for-authors
+~/.claude/skills/high-quality-screenshots-for-authors/scripts/install.sh
 source ~/.zshrc
 ```
 
 The installer adds one line to `~/.zshrc`, creates `~/Documents/Packt-screenshots`, and tells you
-which of your screens can produce 2000 px shots. To update later: `git -C ~/.claude/skills/packt-screenshots pull`.
+which of your screens can produce 2000 px shots. To update later: `git -C ~/.claude/skills/high-quality-screenshots-for-authors pull`.
 
 ## Take a screenshot
 

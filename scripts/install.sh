@@ -4,7 +4,7 @@
 set -e
 here=${0:A:h}
 script="$here/pshot.zsh"
-line="source \"$script\"   # Packt screenshot helpers: pshot, pgrab, pcheck"
+line="source \"$script\"   # Screenshot helpers for authors: pshot, pgrab, pcheck"
 folder="$HOME/Documents/Packt-screenshots"
 
 [[ $(uname) == Darwin ]] || { echo "These helpers need macOS (screencapture and sips)."; exit 1; }
