@@ -8,6 +8,7 @@
 # No NAME: the next free ${PSHOT_PREFIX:-figure}_NN (set e.g. export PSHOT_PREFIX=B12345_04 per chapter).
 # If the region is under 2000 px on its shortest edge, it is saved as NAME-snip.png together with
 # NAME-fullscreen.png of the laptop screen, as Packt asks. Other folder: export PSHOT_DIR=...
+# The snip (or the single file) is copied to the clipboard; PSHOT_CLIPBOARD=0 turns that off.
 # Wait time: PSHOT_DELAY (default 3). Capture on the laptop screen: the 1080p monitor can't reach 2000 px.
 _pshot_report() {
   local f=$1 w h dpi kb ext=${1:e:l}
@@ -40,6 +41,13 @@ _pshot_short() {
   echo $(( w < h ? w : h ))
 }
 
+_pshot_copy() {
+  # Copy an image to the clipboard, ready to paste. Turn off with: export PSHOT_CLIPBOARD=0
+  [[ ${PSHOT_CLIPBOARD:-1} == 0 ]] && return
+  osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$1" >/dev/null 2>&1 \
+    && echo "📋 Copied ${1:t} to the clipboard" || echo "  (couldn't copy ${1:t} to the clipboard)"
+}
+
 pshot() {
   [[ $1 == -* ]] && { echo "usage: pshot [NAME]    e.g. pshot  or  pshot B12345_04_01"; return 2; }
   local dir=${PSHOT_DIR:-$HOME/Documents/Packt-screenshots} name=${1%.png} n=1
@@ -61,13 +69,14 @@ pshot() {
   if (( $(_pshot_short "$snip") >= 2000 )); then
     mv "$snip" "$one"
     sips -s dpiWidth 300 -s dpiHeight 300 "$one" >/dev/null
-    _pshot_report "$one"; return
+    _pshot_report "$one"; _pshot_copy "$one"; return
   fi
   screencapture -x -m -t png "$whole"
   sips -s dpiWidth 300 -s dpiHeight 300 "$snip" "$whole" >/dev/null
   echo "The region is under 2000 px, so the laptop's full screen was saved too (Packt needs both):"
   _pshot_report "$snip" snip
   _pshot_report "$whole" || echo "  The full screen is too small: is the laptop your main display? (System Settings > Displays)"
+  _pshot_copy "$snip"
 }
 
 pcheck() {
@@ -93,5 +102,6 @@ pgrab() {
   echo "Took ${newest[1]:t}"
   sips -s dpiWidth 300 -s dpiHeight 300 "$out" >/dev/null
   if [[ $name == *-snip ]]; then _pshot_report "$out" snip; else _pshot_report "$out"; fi
+  [[ $name == *-fullscreen ]] || _pshot_copy "$out"   # keep the snip on the clipboard, not its partner
 }
 # <<< pgrab <<<

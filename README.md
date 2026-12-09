@@ -55,6 +55,8 @@ pshot
 3. It's saved in `~/Documents/Packt-screenshots` as a 300 dpi PNG, and checked:
    - big enough: one file, e.g. `figure_01.png`
    - smaller than 2000 px: `figure_01-snip.png` plus `figure_01-fullscreen.png`, the pair Packt asks for
+4. The image (the snip, if there's a pair) is copied to the clipboard, ready to paste into your chapter.
+   Don't want that? `export PSHOT_CLIPBOARD=0`.
 
 The first time, macOS asks to let your terminal record the screen. Allow it and run `pshot` again.
 

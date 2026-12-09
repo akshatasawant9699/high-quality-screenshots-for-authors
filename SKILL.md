@@ -19,11 +19,11 @@ In the commands below, replace `SKILL_DIR` with this skill's base directory (the
 
 | Command | What it does |
 |---|---|
-| `pshot [NAME]` | Interactive capture: 3-second countdown, then the user drags a region, presses Space and clicks a window (whole window), or presses Esc (cancel). Saves a 300 dpi PNG. Under 2000 px it saves `NAME-snip.png` and `NAME-fullscreen.png`. Never overwrites. |
-| `pgrab NAME` | Moves the newest PNG from `~/Downloads` (last 10 minutes) to the folder as `NAME.png`, sets 300 dpi, checks it. |
+| `pshot [NAME]` | Interactive capture: 3-second countdown, then the user drags a region, presses Space and clicks a window (whole window), or presses Esc (cancel). Saves a 300 dpi PNG. Under 2000 px it saves `NAME-snip.png` and `NAME-fullscreen.png`. Copies the snip (or the single file) to the clipboard. Never overwrites. |
+| `pgrab NAME` | Moves the newest PNG from `~/Downloads` (last 10 minutes) to the folder as `NAME.png`, sets 300 dpi, checks it, copies it to the clipboard (not `-fullscreen` files). |
 | `pcheck FILE...` | Read-only check of format, dpi and size. Exit code 1 if any file fails. |
 
-Folder: `~/Documents/Packt-screenshots` (or `$PSHOT_DIR`). Auto names: `${PSHOT_PREFIX:-figure}_01`, `_02`, ...
+Folder: `~/Documents/Packt-screenshots` (or `$PSHOT_DIR`). Auto names: `${PSHOT_PREFIX:-figure}_01`, `_02`, ... `PSHOT_CLIPBOARD=0` turns off the clipboard copy.
 
 ## Steps
 
