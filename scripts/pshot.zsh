@@ -44,6 +44,7 @@ _pshot_short() {
 _pshot_copy() {
   # Copy an image to the clipboard, ready to paste. Turn off with: export PSHOT_CLIPBOARD=0
   [[ ${PSHOT_CLIPBOARD:-1} == 0 ]] && return
+  [[ -f $1 ]] || { echo "✗ $1: no such file (ls ${1:h} to see the names)"; return 1; }
   osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$1" >/dev/null 2>&1 \
     && echo "📋 Copied ${1:t} to the clipboard" || echo "  (couldn't copy ${1:t} to the clipboard)"
 }
